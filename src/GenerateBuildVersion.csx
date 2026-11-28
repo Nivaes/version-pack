@@ -3,10 +3,8 @@
 #load "GetLastMinorVersion.csx"
 using System.Text.RegularExpressions;
 
-(string versionNumber, string versionPack, string versionRelease) GenerateNewVersion(string prerelease)
+(string versionNumber, string versionPack, string versionRelease) GenerateBuildVersion(string branch, string prerelease)
 {
-    var branch = RunCommand("git", "rev-parse --abbrev-ref HEAD");
-
     var branchPart = branch.Split("/");
 
     var regex = new Regex(@"^\d+(\.\d+)*$");

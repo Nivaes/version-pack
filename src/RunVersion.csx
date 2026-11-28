@@ -1,16 +1,17 @@
-#load "GenerateNewVersion.csx"
-#load "GenerateVersion.csx"
+#load "GenerateBuildVersion.csx"
+#load "GenerateReleaseVersion.csx"
 #load "GenerateTag.csx"
 
 public (string numberVersion, string versionPack, string versionRelease) RunVersion(string prerelease, string version)
 {
     if(string.IsNullOrWhiteSpace(version))
     {
-        return GenerateNewVersion(prerelease);
+        var branch = RunCommand("git", "rev-parse --abbrev-ref HEAD");
+        return GenerateNewVersion(branch, prerelease);
     }
     if(!string.IsNullOrWhiteSpace(version))
     {
-        return GenerateVersion(version);
+        return GenerateReleaseVersion(version);
     }
     else
     {
