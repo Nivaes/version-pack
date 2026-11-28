@@ -16,7 +16,7 @@
         RunCommand("git", "push origin --tags");
     }
 
-    private static string RunCommand(string cmd, string args)
+    public static string RunCommand(string cmd, string args)
     {
         using var process = new Process();
 

@@ -1,15 +1,6 @@
 global using System.Text.RegularExpressions;
 using Xunit;
 
-public static class GenerateVersionTools
-{
-    public static string RunCommand(string command, string arguments)
-    {
-        var versionPrefix = arguments[(arguments.LastIndexOf(' ') + 1)..].TrimEnd('*');
-        return $"test-hash refs/tags/{versionPrefix}3\ntest-hash refs/tags/{versionPrefix}5";
-    }
-}
-
 public class VersionPackTests
 {
     [Theory]
@@ -48,17 +39,18 @@ public class VersionPackTests
         Assert.Equal(input, result.versionRelease);
     }
 
+    
     [Fact]
     public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator()
     {
-        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.2.3"));
+        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.3"));
     }
 
     [Theory]
-    [InlineData("release/1.2", "", "1.2.6", "1.2-preview.6", "release/1.2.6")]
-    [InlineData("beta/1.2", "", "1.2.6", "1.2-beta.6", "beta/1.2.6")]
-    [InlineData("dev/2.4", "", "2.4.6", "2.4-alpha.6", "dev/2.4.6")]
-    [InlineData("release/1.2", "rc", "1.2.6", "1.2-rc.6", "release/1.2.6")]
+    [InlineData("release/1.2.3", "", "1.2.3.6", "1.2.3-preview.6", "release/1.2.3.6")]
+    [InlineData("beta/1.2.3", "", "1.2.3.6", "1.2.3-beta.6", "beta/1.2.3.6")]
+    [InlineData("dev/2.4.0", "", "2.4.0.6", "2.4.0-alpha.6", "dev/2.4.0.6")]
+    [InlineData("release/1.2.3", "rc", "1.2.3.6", "1.2.3-rc.6", "release/1.2.3.6")]
     public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, string number, string pack, string release)
     {
         var result = GenerateVersion.GenerateBuildVersion(branch, prerelease);
@@ -73,6 +65,6 @@ public class VersionPackTests
     [InlineData("release/invalid")]
     public void GenerateBuildVersionRejectsBranchWithoutNumericVersion(string branch)
     {
-        Assert.Throws<Exception>(() => GenerateVersion.GenerateBuildVersion(branch, ""));
+        Assert.Throws<ArgumentException>(() => GenerateVersion.GenerateBuildVersion(branch, ""));
     }
 }

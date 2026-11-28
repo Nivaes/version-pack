@@ -23,9 +23,19 @@
       <_GenerateVersionScriptLines Remove="@(_GenerateVersionScriptLines)"
                                    Condition="'%(_GenerateVersionScriptLines.Identity)' == '#load &quot;GenerateVersionTools.csx&quot;'" />
       <Compile Include="$(IntermediateOutputPath)GenerateVersion.cs" />
+      <_GenerateVersionToolsStubLines Include="public static class GenerateVersionTools" />
+      <_GenerateVersionToolsStubLines Include="{" />
+      <_GenerateVersionToolsStubLines Include="    public static string RunCommand(string command, string arguments)" />
+      <_GenerateVersionToolsStubLines Include="    {" />
+      <_GenerateVersionToolsStubLines Include="        return &quot;test-hash refs/tags/1.2.3.5&quot;%3B" />
+      <_GenerateVersionToolsStubLines Include="    }" />
+      <_GenerateVersionToolsStubLines Include="}" />
     </ItemGroup>
     <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs"
                       Lines="@(_GenerateVersionScriptLines)"
                       Overwrite="true" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs"
+                      Lines="@(_GenerateVersionToolsStubLines)"
+                      Overwrite="false" />
   </Target>
 </Project>

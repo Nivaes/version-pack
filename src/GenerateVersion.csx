@@ -4,6 +4,8 @@ public static class GenerateVersion
 {
     public static (string versionNumber, string versionPack, string versionRelease) GenerateBuildVersion(string branch, string prerelease)
     {
+        CheckBranchVersionComponents(branch);
+
         var branchPart = branch.Split("/");
 
         var regex = new Regex(@"^\d+(\.\d+)*$");
@@ -106,5 +108,18 @@ public static class GenerateVersion
             return $"";
         else
             return $"-preview";
+    }
+
+    public static void CheckBranchVersionComponents(string branch)
+    {
+        if (!string.IsNullOrWhiteSpace(branch))
+        {
+
+            var version = branch.Split('/')[^1];
+            if (Regex.IsMatch(version, @"^\d+\.\d+\.\d+$"))
+                return;
+        }
+
+        throw new ArgumentException($"The branch name {branch} is not valid.");
     }
 }
