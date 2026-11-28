@@ -12,7 +12,7 @@ public class VersionPackTests
     [InlineData("release", "-preview")]
     public void BranchPrefixSelectsDocumentedPrerelease(string branch, string expected)
     {
-        Assert.Equal(expected, VersionLogic.GenerateVersionPatch(branch, "", false));
+        Assert.Equal(expected, GenerateVersion.GenerateVersionPatch(branch, "", false));
     }
 
     [Theory]
@@ -21,7 +21,7 @@ public class VersionPackTests
     [InlineData("rc", "-rc")]
     public void ExplicitPrereleaseOverridesBranch(string prerelease, string expected)
     {
-        Assert.Equal(expected, VersionLogic.GenerateVersionPatch("release", prerelease, false));
+        Assert.Equal(expected, GenerateVersion.GenerateVersionPatch("release", prerelease, false));
     }
 
     [Theory]
@@ -31,7 +31,7 @@ public class VersionPackTests
     [InlineData("candidate/2.4.0", "2.4.0", "2.4-rc.0")]
     public void GenerateReleaseVersionProducesExpectedOutputs(string input, string number, string pack)
     {
-        var result = VersionLogic.GenerateReleaseVersion(input);
+        var result = GenerateVersion.GenerateReleaseVersion(input);
 
         Assert.Equal(number, result.numberVersion);
         Assert.Equal(pack, result.versionPack);
@@ -43,7 +43,7 @@ public class VersionPackTests
     [InlineData("release/1")]
     public void GenerateReleaseVersionRejectsInvalidRelease(string input)
     {
-        Assert.Throws<ArgumentException>(() => VersionLogic.GenerateReleaseVersion(input));
+        Assert.Throws<ArgumentException>(() => GenerateVersion.GenerateReleaseVersion(input));
     }
 
     [Theory]
@@ -53,7 +53,7 @@ public class VersionPackTests
     [InlineData("release/1.2", "rc", 7, "1.2.8", "1.2-rc.8", "release/1.2.8")]
     public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, int lastMinor, string number, string pack, string release)
     {
-        var result = VersionLogic.GenerateBuildVersion(branch, prerelease, lastMinor);
+        var result = GenerateVersion.GenerateBuildVersion(branch, prerelease, lastMinor);
 
         Assert.Equal(number, result.numberVersion);
         Assert.Equal(pack, result.versionPack);
@@ -65,6 +65,6 @@ public class VersionPackTests
     [InlineData("release/invalid")]
     public void GenerateBuildVersionRejectsBranchWithoutNumericVersion(string branch)
     {
-        Assert.Throws<ArgumentException>(() => VersionLogic.GetBuildVersionMajor(branch));
+        Assert.Throws<ArgumentException>(() => GenerateVersion.GetBuildVersionMajor(branch));
     }
 }
