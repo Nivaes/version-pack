@@ -50,7 +50,7 @@ public static class GenerateVersion
         }
         else
         {
-            throw new Exception($"Version release name '{versionRelease}' does not contain a valid version number.");
+            throw new ArgumentException($"Version release name '{versionRelease}' does not contain a valid version number.");
         }
     }
 

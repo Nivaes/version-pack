@@ -15,13 +15,15 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="TestResults\" />
+  </ItemGroup>
   <Target Name="PrepareGenerateVersionSourceForTests" BeforeTargets="CoreCompile">
     <ReadLinesFromFile File="$(MSBuildProjectDirectory)/../../src/GenerateVersion.csx">
       <Output TaskParameter="Lines" ItemName="_GenerateVersionScriptLines" />
     </ReadLinesFromFile>
     <ItemGroup>
-      <_GenerateVersionScriptLines Remove="@(_GenerateVersionScriptLines)"
-                                   Condition="'%(_GenerateVersionScriptLines.Identity)' == '#load &quot;GenerateVersionTools.csx&quot;'" />
+      <_GenerateVersionScriptLines Remove="@(_GenerateVersionScriptLines)" Condition="'%(_GenerateVersionScriptLines.Identity)' == '#load &quot;GenerateVersionTools.csx&quot;'" />
       <Compile Include="$(IntermediateOutputPath)GenerateVersion.cs" />
       <_GenerateVersionToolsStubLines Include="public static class GenerateVersionTools" />
       <_GenerateVersionToolsStubLines Include="{" />
@@ -31,11 +33,7 @@
       <_GenerateVersionToolsStubLines Include="    }" />
       <_GenerateVersionToolsStubLines Include="}" />
     </ItemGroup>
-    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs"
-                      Lines="@(_GenerateVersionScriptLines)"
-                      Overwrite="true" />
-    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs"
-                      Lines="@(_GenerateVersionToolsStubLines)"
-                      Overwrite="false" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs" Lines="@(_GenerateVersionScriptLines)" Overwrite="true" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs" Lines="@(_GenerateVersionToolsStubLines)" Overwrite="false" />
   </Target>
 </Project>

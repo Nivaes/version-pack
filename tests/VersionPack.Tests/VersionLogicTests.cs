@@ -55,10 +55,16 @@ public class VersionPackTests
         Assert.Equal(input, versionRelease);
     }
 
-    [Fact]
-    public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator()
+    [Theory]
+    [InlineData("1.3")]
+    [InlineData("1.3.3")]
+    [InlineData("1")]
+    [InlineData("cadidate1.3")]
+    [InlineData("release1.3")]
+    [InlineData("1.3.2.3.6.5")]
+    public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator(string branch)
     {
-        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.3"));
+        Assert.Throws<ArgumentException>(() => GenerateVersion.GenerateReleaseVersion(branch));
     }
 
     [Theory]
