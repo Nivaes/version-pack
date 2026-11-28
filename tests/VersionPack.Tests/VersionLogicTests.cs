@@ -26,38 +26,39 @@ public class VersionPackTests
     }
 
     [Theory]
-    [InlineData("release/1.2.3", "1.2.3", "1.2.3")]
-    [InlineData("beta/1.2.3", "1.2.3", "1.2-beta.3")]
-    [InlineData("rc/1.2.3", "1.2.3", "1.2-rc.3")]
-    [InlineData("candidate/2.4.0", "2.4.0", "2.4-rc.0")]
-    public void GenerateReleaseVersionProducesExpectedOutputs(string input, string number, string pack)
-    {
-        var result = GenerateVersion.GenerateReleaseVersion(input);
-
-        Assert.Equal(number, result.versionNumber);
-        Assert.Equal(pack, result.versionPack);
-        Assert.Equal(input, result.versionRelease);
-    }
-
-    
-    [Fact]
-    public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator()
-    {
-        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.3"));
-    }
-
-    [Theory]
     [InlineData("release/1.2.3", "", "1.2.3.6", "1.2.3-preview.6", "release/1.2.3.6")]
     [InlineData("beta/1.2.3", "", "1.2.3.6", "1.2.3-beta.6", "beta/1.2.3.6")]
     [InlineData("dev/2.4.0", "", "2.4.0.6", "2.4.0-alpha.6", "dev/2.4.0.6")]
     [InlineData("release/1.2.3", "rc", "1.2.3.6", "1.2.3-rc.6", "release/1.2.3.6")]
+    [InlineData("release/1.2.3", "release", "1.2.3.6", "1.2.3-preview.6", "release/1.2.3.6")]
     public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, string number, string pack, string release)
     {
-        var result = GenerateVersion.GenerateBuildVersion(branch, prerelease);
+        var (versionNumber, versionPack, versionRelease) = GenerateVersion.GenerateBuildVersion(branch, prerelease);
 
-        Assert.Equal(number, result.versionNumber);
-        Assert.Equal(pack, result.versionPack);
-        Assert.Equal(release, result.versionRelease);
+        Assert.Equal(number, versionNumber);
+        Assert.Equal(pack, versionPack);
+        Assert.Equal(release, versionRelease);
+    }
+
+    [Theory]
+    [InlineData("release/1.2.3", "1.2.3", "1.2.3")]
+    [InlineData("beta/1.2.3", "1.2.3", "1.2-beta.3")]
+    [InlineData("rc/1.2.3", "1.2.3", "1.2-rc.3")]
+    [InlineData("candidate/2.4.0", "2.4.0", "2.4-rc.0")]
+    [InlineData("release/2.5.1", "2.5.1", "2.5.1.0")]
+    public void GenerateReleaseVersionProducesExpectedOutputs(string input, string number, string pack)
+    {
+        var (versionNumber, versionPack, versionRelease) = GenerateVersion.GenerateReleaseVersion(input);
+
+        Assert.Equal(number, versionNumber);
+        Assert.Equal(pack, versionPack);
+        Assert.Equal(input, versionRelease);
+    }
+
+    [Fact]
+    public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator()
+    {
+        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.3"));
     }
 
     [Theory]
