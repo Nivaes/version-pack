@@ -1,4 +1,14 @@
+global using System.Text.RegularExpressions;
 using Xunit;
+
+public static class GenerateVersionTools
+{
+    public static string RunCommand(string command, string arguments)
+    {
+        var versionPrefix = arguments[(arguments.LastIndexOf(' ') + 1)..].TrimEnd('*');
+        return $"test-hash refs/tags/{versionPrefix}3\ntest-hash refs/tags/{versionPrefix}5";
+    }
+}
 
 public class VersionPackTests
 {
@@ -33,29 +43,27 @@ public class VersionPackTests
     {
         var result = GenerateVersion.GenerateReleaseVersion(input);
 
-        Assert.Equal(number, result.numberVersion);
+        Assert.Equal(number, result.versionNumber);
         Assert.Equal(pack, result.versionPack);
         Assert.Equal(input, result.versionRelease);
     }
 
-    [Theory]
-    [InlineData("1.2.3")]
-    [InlineData("release/1")]
-    public void GenerateReleaseVersionRejectsInvalidRelease(string input)
+    [Fact]
+    public void GenerateReleaseVersionRejectsValueWithoutBranchSeparator()
     {
-        Assert.Throws<ArgumentException>(() => GenerateVersion.GenerateReleaseVersion(input));
+        Assert.Throws<Exception>(() => GenerateVersion.GenerateReleaseVersion("1.2.3"));
     }
 
     [Theory]
-    [InlineData("release/1.2", "", 3, "1.2.4", "1.2-preview.4", "release/1.2.4")]
-    [InlineData("beta/1.2", "", 3, "1.2.4", "1.2-beta.4", "beta/1.2.4")]
-    [InlineData("dev/2.4", "", 0, "2.4.1", "2.4-alpha.1", "dev/2.4.1")]
-    [InlineData("release/1.2", "rc", 7, "1.2.8", "1.2-rc.8", "release/1.2.8")]
-    public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, int lastMinor, string number, string pack, string release)
+    [InlineData("release/1.2", "", "1.2.6", "1.2-preview.6", "release/1.2.6")]
+    [InlineData("beta/1.2", "", "1.2.6", "1.2-beta.6", "beta/1.2.6")]
+    [InlineData("dev/2.4", "", "2.4.6", "2.4-alpha.6", "dev/2.4.6")]
+    [InlineData("release/1.2", "rc", "1.2.6", "1.2-rc.6", "release/1.2.6")]
+    public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, string number, string pack, string release)
     {
-        var result = GenerateVersion.GenerateBuildVersion(branch, prerelease, lastMinor);
+        var result = GenerateVersion.GenerateBuildVersion(branch, prerelease);
 
-        Assert.Equal(number, result.numberVersion);
+        Assert.Equal(number, result.versionNumber);
         Assert.Equal(pack, result.versionPack);
         Assert.Equal(release, result.versionRelease);
     }
@@ -65,6 +73,6 @@ public class VersionPackTests
     [InlineData("release/invalid")]
     public void GenerateBuildVersionRejectsBranchWithoutNumericVersion(string branch)
     {
-        Assert.Throws<ArgumentException>(() => GenerateVersion.GetBuildVersionMajor(branch));
+        Assert.Throws<Exception>(() => GenerateVersion.GenerateBuildVersion(branch, ""));
     }
 }

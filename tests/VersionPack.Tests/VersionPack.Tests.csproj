@@ -15,7 +15,17 @@
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
-  <ItemGroup>
-    <Compile Include="../../src/VersionLogic.cs" Link="VersionLogic.cs" />
-  </ItemGroup>
+  <Target Name="PrepareGenerateVersionSourceForTests" BeforeTargets="CoreCompile">
+    <ReadLinesFromFile File="$(MSBuildProjectDirectory)/../../src/GenerateVersion.csx">
+      <Output TaskParameter="Lines" ItemName="_GenerateVersionScriptLines" />
+    </ReadLinesFromFile>
+    <ItemGroup>
+      <_GenerateVersionScriptLines Remove="@(_GenerateVersionScriptLines)"
+                                   Condition="'%(_GenerateVersionScriptLines.Identity)' == '#load &quot;GenerateVersionTools.csx&quot;'" />
+      <Compile Include="$(IntermediateOutputPath)GenerateVersion.cs" />
+    </ItemGroup>
+    <WriteLinesToFile File="$(IntermediateOutputPath)GenerateVersion.cs"
+                      Lines="@(_GenerateVersionScriptLines)"
+                      Overwrite="true" />
+  </Target>
 </Project>
