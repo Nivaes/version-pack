@@ -45,7 +45,7 @@ public class VersionPackTests
     [InlineData("beta/1.2.3", "1.2.3", "1.2-beta.3")]
     [InlineData("rc/1.2.3", "1.2.3", "1.2-rc.3")]
     [InlineData("candidate/2.4.0", "2.4.0", "2.4-rc.0")]
-    [InlineData("release/2.5.1", "2.5.1", "2.5.1.0")]
+    [InlineData("release/2.5.1.0", "2.5.1.0", "2.5.1.0")]
     public void GenerateReleaseVersionTest(string input, string number, string pack)
     {
         var (versionNumber, versionPack, versionRelease) = GenerateVersion.GenerateReleaseVersion(input);

@@ -100,3 +100,15 @@ lib/**/*
 # .NET build output
 bin/
 obj/
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vspscc
+*.vssscc
+
+# Test results
+TestResults/
