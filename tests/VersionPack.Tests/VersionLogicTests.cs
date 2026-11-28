@@ -31,7 +31,7 @@ public class VersionPackTests
     [InlineData("dev/2.4.0", "", "2.4.0.6", "2.4.0-alpha.6", "dev/2.4.0.6")]
     [InlineData("release/1.2.3", "rc", "1.2.3.6", "1.2.3-rc.6", "release/1.2.3.6")]
     [InlineData("release/1.2.3", "release", "1.2.3.6", "1.2.3-preview.6", "release/1.2.3.6")]
-    public void GenerateBuildVersionProducesExpectedOutputs(string branch, string prerelease, string number, string pack, string release)
+    public void GenerateBuildVersionTest(string branch, string prerelease, string number, string pack, string release)
     {
         var (versionNumber, versionPack, versionRelease) = GenerateVersion.GenerateBuildVersion(branch, prerelease);
 
@@ -46,7 +46,7 @@ public class VersionPackTests
     [InlineData("rc/1.2.3", "1.2.3", "1.2-rc.3")]
     [InlineData("candidate/2.4.0", "2.4.0", "2.4-rc.0")]
     [InlineData("release/2.5.1", "2.5.1", "2.5.1.0")]
-    public void GenerateReleaseVersionProducesExpectedOutputs(string input, string number, string pack)
+    public void GenerateReleaseVersionTest(string input, string number, string pack)
     {
         var (versionNumber, versionPack, versionRelease) = GenerateVersion.GenerateReleaseVersion(input);
 
