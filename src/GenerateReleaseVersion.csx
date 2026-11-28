@@ -3,5 +3,5 @@
 
 (string versionNumber, string versionPack, string versionRelease) GenerateReleaseVersion(string versionRelease)
 {
-    return VersionLogic.GenerateVersion(versionRelease);
+    return VersionLogic.GenerateReleaseVersion(versionRelease);
 }
