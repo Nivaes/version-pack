@@ -9,9 +9,8 @@ public static class GenerateVersion
         CheckBranchVersionComponents(branch);
 
         var branchPart = branch.Split("/");
-
-        var regex = new Regex(@"^\d+(\.\d+)*$");
-        if (branchPart.Count() > 0 && regex.IsMatch(branchPart[^1]))
+        var regex = new Regex("^[0-9]+([.][0-9]+)*$");
+        if (branchPart.Length > 0 && regex.IsMatch(branchPart[^1]))
         {
             var versionMajor = branchPart[^1];
             var patchType = string.Concat(branchPart[..^1]);
@@ -116,9 +115,8 @@ public static class GenerateVersion
     {
         if (!string.IsNullOrWhiteSpace(branch))
         {
-
             var version = branch.Split('/')[^1];
-            if (Regex.IsMatch(version, @"^\d+\.\d+\.\d+$"))
+            if (Regex.IsMatch(version, "^[0-9]+[.][0-9]+[.][0-9]+$"))
                 return;
         }
 
