@@ -19,7 +19,7 @@ string numberVersion;
 string versionPack;
 string versionRelease;
 
-(numberVersion, versionPack, versionRelease) = RunVersion(prerelease,version);
+(numberVersion, versionPack, versionRelease) = RunVersion(prerelease, version);
 
 Console.WriteLine(numberVersion);
 Console.WriteLine(versionPack);

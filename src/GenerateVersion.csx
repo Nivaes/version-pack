@@ -16,7 +16,7 @@ public static class GenerateVersion
 
             var numberPatchVersion = GetLastMinorVersion(versionMajor) + 1;
 
-            string versionPrerelease = GenerateVersionPatch(patchType, prerelease, false);
+            string versionPrerelease = GenerateVersionPatch(patchType, prerelease, false, true);
 
             var versionNumber = $"{versionMajor}.{numberPatchVersion}";
             var versionPack = $"{versionMajor}{versionPrerelease}.{numberPatchVersion}";
@@ -30,7 +30,7 @@ public static class GenerateVersion
         }
     }
 
-    public static (string versionNumber, string versionPack, string versionRelease) GenerateReleaseVersion(string versionRelease)
+    public static (string versionNumber, string versionPack, string versionRelease) GenerateReleaseVersion(string versionRelease, bool isPrerelease)
     {
         var versionReleasePatch = versionRelease.Split("/");
         if (versionReleasePatch.Length > 1)
@@ -41,7 +41,7 @@ public static class GenerateVersion
             var versionMajor = string.Join(".", versionPatch[..^1]);
             var versionMinor = versionPatch[^1];
 
-            string versionPrerelease = GenerateVersionPatch(patchType, "", true);
+            string versionPrerelease = GenerateVersionPatch(patchType, "", true, isPrerelease);
 
             var versionNumber = $"{versionMajor}.{versionMinor}";
             var versionPack = $"{versionMajor}{versionPrerelease}.{versionMinor}";
@@ -81,7 +81,7 @@ public static class GenerateVersion
         return version;
     }
 
-    public static string GenerateVersionPatch(string patchType, string prerelease, bool canRelease)
+    public static string GenerateVersionPatch(string patchType, string prerelease, bool canRelease, bool isPrerelease)
     {
         patchType = patchType.ToLower();
         prerelease = prerelease.ToLower();
@@ -104,7 +104,7 @@ public static class GenerateVersion
         else if (patchType == "rc" || patchType.Contains("can"))
             return $"-rc";
 
-        if (canRelease)
+        if (canRelease && !isPrerelease)
             return $"";
         else
             return $"-preview";

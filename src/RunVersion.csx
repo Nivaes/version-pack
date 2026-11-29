@@ -9,7 +9,8 @@ public (string numberVersion, string versionPack, string versionRelease) RunVers
     }
     if(!string.IsNullOrWhiteSpace(version))
     {
-        return GenerateVersion.GenerateReleaseVersion(version);
+        var isPrerelease = string.Equals(prerelease, "true", StringComparison.OrdinalIgnoreCase)
+        return GenerateVersion.GenerateReleaseVersion(version, isPrerelease);
     }
     else
     {
