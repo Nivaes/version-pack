@@ -4,12 +4,12 @@ public (string numberVersion, string versionPack, string versionRelease) RunVers
 {
     if(string.IsNullOrWhiteSpace(version))
     {
-        var branch = RunCommand("git", "rev-parse --abbrev-ref HEAD");
+        var branch = GenerateVersionTools.RunCommand("git", "rev-parse --abbrev-ref HEAD");
         return GenerateVersion.GenerateBuildVersion(branch, prerelease);
     }
     if(!string.IsNullOrWhiteSpace(version))
     {
-        var isPrerelease = string.Equals(prerelease, "true", StringComparison.OrdinalIgnoreCase)
+        var isPrerelease = string.Equals(prerelease, "true", StringComparison.OrdinalIgnoreCase);
         return GenerateVersion.GenerateReleaseVersion(version, isPrerelease);
     }
     else

@@ -1,5 +1,7 @@
 ﻿#load "GenerateVersionTools.csx"
 
+using System.Text.RegularExpressions;
+
 public static class GenerateVersion
 {
     public static (string versionNumber, string versionPack, string versionRelease) GenerateBuildVersion(string branch, string prerelease)
