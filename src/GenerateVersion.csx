@@ -64,7 +64,7 @@ public static class GenerateVersion
             return 0;
 
         var versions = lastVersions
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries);
+            .Split((char)10, StringSplitOptions.RemoveEmptyEntries);
 
         var version = versions
             .Select(tagName =>
