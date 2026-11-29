@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps: 
       - uses: actions/checkout@v5
+      - name: Set version test branch
+        run: git switch --create dev/1.2.3
       - uses: ./
         id: get_version
       - name: version-number
@@ -60,7 +62,7 @@ jobs:
       - uses: ./
         id: get_version
         with:
-          version: 0.0.2
+          version: release/0.0.2
       - name: version-number
         run: echo ${{ steps.get_version.outputs.version-number }}
       - name: version-pack

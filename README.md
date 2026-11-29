@@ -54,15 +54,15 @@ jobs:
 | `prerelease` | No | Fuerza el canal de prerelease. Valores reconocidos: `alpha`, `beta` y `rc`. |
 | `version` | No | Referencia de versión existente con formato `<canal>/<versión>`, por ejemplo `release/1.2.3`. Si se proporciona, no se genera un nuevo tag. |
 
-Si no se indica `version`, la acción obtiene la rama actual y genera una versión nueva. La parte final de la rama debe ser una versión mayor, por ejemplo `1.2` en `beta/1.2`.
+Si no se indica `version`, la acción obtiene la rama actual y genera una versión nueva. La parte final de la rama debe tener el formato `X.Y.Z`, por ejemplo `1.2.3` en `beta/1.2.3`.
 
 ## Outputs
 
 | Output | Ejemplo | Descripción |
 | --- | --- | --- |
-| `version-number` | `1.2.3` | Número de versión semántica. |
-| `version-pack` | `1.2-beta.3` | Versión con el identificador de prerelease, cuando corresponde. |
-| `version-release` | `beta/1.2.3` | Referencia de release utilizada o generada. |
+| `version-number` | `1.2.3.6` | Número de versión generado. |
+| `version-pack` | `1.2.3-beta.6` | Versión con el identificador de prerelease, cuando corresponde. |
+| `version-release` | `beta/1.2.3.6` | Referencia de release utilizada o generada. |
 
 ## Convenciones de ramas
 
@@ -70,14 +70,14 @@ Al generar una versión nueva, el prefijo de la rama determina el canal:
 
 | Rama | Resultado habitual |
 | --- | --- |
-| `dev/1.2` | `1.2-alpha.N` |
-| `alpha/1.2` | `1.2-alpha.N` |
-| `beta/1.2` | `1.2-beta.N` |
-| `preview/1.2` | `1.2-preview.N` |
-| `rc/1.2` o `candidate/1.2` | `1.2-rc.N` |
-| `release/1.2` | `1.2-preview.N` |
+| `dev/1.2.3` | `1.2.3-alpha.N` |
+| `alpha/1.2.3` | `1.2.3-alpha.N` |
+| `beta/1.2.3` | `1.2.3-beta.N` |
+| `preview/1.2.3` | `1.2.3-preview.N` |
+| `rc/1.2.3` o `candidate/1.2.3` | `1.2.3-rc.N` |
+| `release/1.2.3` | `1.2.3-preview.N` |
 
-`N` se calcula buscando los tags existentes que comienzan por `1.2.` y tomando el siguiente número disponible. Por ejemplo, si el último tag es `1.2.4`, la siguiente versión numérica será `1.2.5`.
+`N` se calcula buscando los tags existentes que comienzan por `1.2.3.` y tomando el siguiente número disponible. Por ejemplo, si el último tag es `1.2.3.5`, la siguiente versión numérica será `1.2.3.6`.
 
 El input `prerelease` tiene prioridad sobre la convención de la rama:
 
