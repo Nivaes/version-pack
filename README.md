@@ -82,7 +82,7 @@ Al generar una versión nueva, el prefijo de la rama determina el canal:
 El input `prerelease` tiene prioridad sobre la convención de la rama:
 
 ```yaml
-- uses: nivaes/version-pack@v2
+- uses: nivaes/version-pack@v4
   id: version
   with:
     prerelease: rc
@@ -93,7 +93,7 @@ El input `prerelease` tiene prioridad sobre la convención de la rama:
 Para obtener los outputs a partir de una referencia ya definida, proporciona `version`:
 
 ```yaml
-- uses: nivaes/version-pack@v2
+- uses: nivaes/version-pack@v4
   id: version
   with:
     version: release/1.2.3
